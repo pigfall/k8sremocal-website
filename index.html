@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>k8sremocal — Run your local environment like a Kubernetes pod</title>
-  <meta name="description" content="k8sremocal connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected services, so you can develop locally against real cluster traffic." />
+  <meta name="description" content="k8sremocal connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, so you can develop locally against real cluster traffic." />
   <meta property="og:title" content="k8sremocal" />
-  <meta property="og:description" content="Run your local environment like a Kubernetes pod. Intercept cluster traffic for selected services and route it to your machine." />
+  <meta property="og:description" content="Run your local environment like a Kubernetes pod. Intercept cluster traffic for selected deployments and route it to your machine." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
@@ -54,7 +54,7 @@
           <h1>Run your <span class="grad">local environment</span> like a Kubernetes pod.</h1>
           <p class="lead">
             k8sremocal connects your machine to a Kubernetes cluster and intercepts traffic
-            destined for selected services — routing it straight to the processes running on
+            destined for selected deployments — routing it straight to the processes running on
             your laptop. No rebuilding images. No redeploying workloads.
           </p>
 
@@ -73,15 +73,15 @@
             <pre class="terminal-body"><span class="t-comment"># 1. Deploy the agent DaemonSet to your cluster</span>
 <span class="t-prompt">$</span> <span class="t-cmd">k8sremocal deploy</span>
 
-<span class="t-comment"># 2. Intercept a service into your local process</span>
-<span class="t-prompt">$</span> <span class="t-cmd">sudo ./k8sremocal run --interception default/my-service:80:8080</span>
+<span class="t-comment"># 2. Intercept a deployment into your local process</span>
+<span class="t-prompt">$</span> <span class="t-cmd">sudo ./k8sremocal run --interception default/demo-nginx:80:8080</span>
 
-<span class="t-ok">✓</span> <span class="t-ok-text">default/my-service:800 → 127.0.0.1:8080</span>
+<span class="t-ok">✓</span> <span class="t-ok-text">default/demo-nginx:80 → 127.0.0.1:8080</span>
 
 <span class="t-comment"># 3. Launch your server in local</span>
 <span class="t-prompt">$</span> <span class="t-cmd">python3 -m http.server 8080</span>
 
-<span class="t-comment"># 4. Send a request to the service in your cluster from local</span>
+<span class="t-comment"># 4. Send a request to the service selecting the deployment</span>
 <span class="t-prompt">$</span> <span class="t-cmd">curl my-service.default</span>
 
 <span class="t-comment"># 5. The request is intercepted to your local server</span>
@@ -116,8 +116,8 @@
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h16M4 16h16"/></svg>
             </div>
-            <h3>Multi-service, multi-port</h3>
-            <p>Repeat <code>--interception</code> as many times as you need to map multiple cluster services and ports to different local processes at the same time.</p>
+            <h3>Multi-deployment, multi-port</h3>
+            <p>Repeat <code>--interception</code> as many times as you need to map multiple cluster deployments and ports to different local processes at the same time.</p>
           </article>
 
           <article class="card">
@@ -167,7 +167,7 @@
         <div class="section-head">
           <span class="kicker">End-to-end example</span>
           <h2>See interception work end to end.</h2>
-          <p>Deploy a demo nginx service, intercept it into a local server, and send a request from inside the cluster — then verify the response comes from your machine, not the cluster.</p>
+          <p>Deploy a demo nginx deployment, intercept it into a local server, and send a request from inside the cluster — then verify the response comes from your machine, not the cluster.</p>
         </div>
 
         <div class="code-card">
@@ -177,18 +177,18 @@
               <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7"/></svg>
             </button>
           </div>
-          <pre id="e2e-cmd"><code><span class="c"># 1. Deploy a demo nginx service in the cluster</span>
+          <pre id="e2e-cmd"><code><span class="c"># 1. Deploy a demo nginx deployment in the cluster</span>
 <span class="e2e-line">kubectl create deployment demo-nginx --image=nginx:alpine</span>
 <span class="e2e-line">kubectl expose deployment demo-nginx --name=my-service --port=80</span>
 
 <span class="c"># 2. Deploy the remocal agent</span>
-<span class="e2e-line">./k8sremocal deploy --namespace k8sremocal</span>
+<span class="e2e-line">./k8sremocal deploy --namespace k8sremocal-system</span>
 
 <span class="c"># 3. Wait for the agent DaemonSet to be running</span>
-<span class="e2e-line">kubectl -n k8sremocal rollout status daemonset/k8sremocal-agent</span>
+<span class="e2e-line">kubectl -n k8sremocal-system rollout status daemonset/k8sremocal-agent</span>
 
-<span class="c"># 4. In another terminal, intercept the nginx service locally</span>
-<span class="e2e-line">sudo ./k8sremocal run --interception default/my-service:80:8080</span>
+<span class="c"># 4. In another terminal, intercept the nginx deployment locally</span>
+<span class="e2e-line">sudo ./k8sremocal run --interception default/demo-nginx:80:8080</span>
 
 <span class="c"># 5. Serve a recognizable response from your local machine</span>
 <span class="e2e-line">mkdir -p /tmp/local-server</span>
@@ -209,7 +209,7 @@
       <div class="container cta-inner">
         <div>
           <h2>Ready to bring the cluster to your laptop?</h2>
-          <p>Build k8sremocal from source and intercept your first service in minutes.</p>
+          <p>Build k8sremocal from source and intercept your first deployment in minutes.</p>
         </div>
 
       </div>

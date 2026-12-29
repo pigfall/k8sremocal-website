@@ -5,10 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>k8sremocal — Run your local environment like a Kubernetes pod</title>
   <meta name="description" content="k8sremocal connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, so you can develop locally against real cluster traffic." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://k8sremocal.tangbe.me/" />
+  <meta name="theme-color" content="#0b1020" />
   <meta property="og:title" content="k8sremocal" />
   <meta property="og:description" content="Run your local environment like a Kubernetes pod. Intercept cluster traffic for selected deployments and route it to your machine." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://k8sremocal.tangbe.me/" />
+  <meta property="og:site_name" content="k8sremocal" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="k8sremocal" />
+  <meta name="twitter:description" content="Run your local environment like a Kubernetes pod. Intercept cluster traffic for selected deployments and route it to your machine." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "k8sremocal",
+    "url": "https://k8sremocal.tangbe.me/",
+    "description": "k8sremocal connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, so you can develop locally against real cluster traffic.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "downloadUrl": "https://github.com/pigfall/k8sremocal-website/releases/"
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -30,6 +56,7 @@
       <nav class="nav" id="nav" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#e2e-example">E2E example</a>
+        <a href="#download">Download</a>
       </nav>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">
@@ -60,6 +87,7 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#e2e-example">See it in action</a>
+            <a class="btn btn-ghost" href="https://github.com/pigfall/k8sremocal-website/releases/" target="_blank" rel="noopener noreferrer">Download</a>
           </div>
 
         </div>
@@ -204,14 +232,42 @@
       </div>
     </section>
 
+    <!-- Download -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Download</span>
+          <h2>Get k8sremocal from GitHub Releases.</h2>
+          <p>Download the latest prebuilt release for your platform — no need to build from source.</p>
+        </div>
+
+        <div class="download-card">
+          <div class="download-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          </div>
+          <h3>Latest release</h3>
+          <p>Find all versions, binaries, and release notes on the GitHub Releases page.</p>
+          <div class="download-actions">
+            <a class="btn btn-primary" href="https://github.com/pigfall/k8sremocal-website/releases/" target="_blank" rel="noopener noreferrer">
+              Download from GitHub Releases
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13 13 7"/><path d="M8 7h5v5"/></svg>
+            </a>
+            <span class="download-url">github.com/pigfall/k8sremocal-website/releases</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta">
       <div class="container cta-inner">
         <div>
           <h2>Ready to bring the cluster to your laptop?</h2>
-          <p>Build k8sremocal from source and intercept your first deployment in minutes.</p>
+          <p>Download the latest release and intercept your first deployment in minutes.</p>
         </div>
-
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://github.com/pigfall/k8sremocal-website/releases/" target="_blank" rel="noopener noreferrer">Download from GitHub Releases</a>
+        </div>
       </div>
     </section>
   </main>

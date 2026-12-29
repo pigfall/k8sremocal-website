@@ -1,6 +1,6 @@
 # k8sremocal — official website
 
-Static site for [k8sremocal](https://github.com/pigfall/k8sremocal). No build step or dependencies required.
+Static marketing site for k8sremocal. No build step or dependencies required.
 
 ## Preview locally
 
@@ -18,4 +18,4 @@ python3 -m http.server 8080
 
 ## Deployment
 
-The site is plain static files. It can be served directly from the repository root with GitHub Pages, Cloudflare Pages, Netlify, or any static host.
+The site is plain static files. It can be served directly from the directory with any static host.

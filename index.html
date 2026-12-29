@@ -30,10 +30,6 @@
       <nav class="nav" id="nav" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#e2e-example">E2E example</a>
-        <a class="nav-github" href="https://github.com/pigfall/k8sremocal" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.2-.02-2.18-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          GitHub
-        </a>
       </nav>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">
@@ -63,23 +59,9 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/pigfall/k8sremocal" target="_blank" rel="noopener">
-              Get started
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/pigfall/k8sremocal" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.2-.02-2.18-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              View source
-            </a>
+            <a class="btn btn-primary" href="#e2e-example">See it in action</a>
           </div>
 
-          <div class="install-pill">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code id="install-cmd">go build -o k8sremocal ./cmd/k8sremocal</code>
-            <button class="copy-btn" data-copy-target="install-cmd" aria-label="Copy command">
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7"/></svg>
-            </button>
-          </div>
         </div>
 
         <div class="hero-visual" aria-label="Architecture preview">
@@ -89,12 +71,10 @@
               <span class="terminal-title">k8sremocal</span>
             </div>
             <pre class="terminal-body"><span class="t-comment"># 1. Deploy the agent DaemonSet to your cluster</span>
-<span class="t-prompt">$</span> <span class="t-cmd">k8sremocal deploy</span> \
-    --namespace k8sremocal
+<span class="t-prompt">$</span> <span class="t-cmd">k8sremocal deploy</span>
 
 <span class="t-comment"># 2. Intercept a service into your local process</span>
-<span class="t-prompt">$</span> <span class="t-cmd">sudo ./k8sremocal run</span> \
-    --interception default/my-service:80:8080
+<span class="t-prompt">$</span> <span class="t-cmd">sudo ./k8sremocal run --interception default/my-service:80:8080</span>
 
 <span class="t-ok">✓</span> <span class="t-ok-text">default/my-service:800 → 127.0.0.1:8080</span>
 
@@ -112,12 +92,6 @@
         </div>
       </div>
 
-      <div class="container hero-stats">
-        <div class="stat"><strong>0</strong><span>Workload changes</span></div>
-        <div class="stat"><strong>1</strong><span>DaemonSet agent</span></div>
-        <div class="stat"><strong>∞</strong><span>Services &amp; ports</span></div>
-        <div class="stat"><strong>macOS</strong><span>Local client</span></div>
-      </div>
     </section>
 
     <!-- Features -->
@@ -132,26 +106,10 @@
         <div class="feature-grid">
           <article class="card">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.5"/></svg>
-            </div>
-            <h3>Service-level interception</h3>
-            <p>Redirect traffic for a selected <code>namespace/service</code> and port to a local port. Keep iterating with your local runtime, debugger and hot reload while the rest of the system stays in the cluster.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 10h16M8 14h4"/></svg>
             </div>
             <h3>Conditional Interception</h3>
             <p>Only intercept the requests you care about. Add repeatable <code>--custom-header KEY=VALUE</code> filters to route specific traffic to your machine while everything else keeps flowing to the cluster.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg>
-            </div>
-            <h3>Built-in DNS &amp; routing</h3>
-            <p>Your app can use normal cluster service names like <code>my-service.default</code>. The local client automatically sends those connections to your cluster service — no code changes needed.</p>
           </article>
 
           <article class="card">
@@ -162,12 +120,49 @@
             <p>Repeat <code>--interception</code> as many times as you need to map multiple cluster services and ports to different local processes at the same time.</p>
           </article>
 
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/><path d="M3 3l18 18"/></svg>
+            </div>
+            <h3>No TUN device required</h3>
+            <p>No need to create a TUN device on your local machine. k8sremocal works without setting up a virtual network interface locally.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported platforms -->
+    <section class="section section-alt" id="platforms">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Supported platforms</span>
+          <h2>Runs where you develop.</h2>
+          <p>The k8sremocal local client currently supports macOS, with Linux support in progress.</p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5c-1 .1-2.2.8-2.9 1.8-.6.9-1.1 2.2-.9 3.5 1.1.1 2.3-.6 3-1.5.7-.9 1.1-2.2.8-3.8Z"/><path d="M16.2 8.8c-1.5 0-2.2.8-3.1.8-.9 0-1.8-.8-3-.8-1.6 0-3.3 1.3-3.3 4 0 2.7 2 5.7 3.6 5.7 1 0 1.8-.8 2.7-.8.9 0 1.6.8 2.7.8 1.6 0 3.5-3 3.5-5.7 0-2.7-1.6-4-3.1-4Z"/></svg>
+            </div>
+            <h3>macOS</h3>
+            <p>Supported local client. Intercept cluster traffic straight to processes running on your Mac.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 2.5L7 14M12 14h5"/></svg>
+            </div>
+            <h3>Linux <span class="wip-badge">WIP</span></h3>
+            <p>Local client support for Linux is a work in progress and coming soon.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- E2E example -->
-    <section class="section section-alt" id="e2e-example">
+    <section class="section" id="e2e-example">
       <div class="container">
         <div class="section-head">
           <span class="kicker">End-to-end example</span>
@@ -189,20 +184,21 @@
 <span class="c"># 2. Deploy the remocal agent</span>
 <span class="e2e-line">./k8sremocal deploy --namespace k8sremocal</span>
 
-<span class="c"># 3. In another terminal, intercept the nginx service locally</span>
-<span class="e2e-line">sudo ./k8sremocal run \
-  --interception default/my-service:80:8080</span>
+<span class="c"># 3. Wait for the agent DaemonSet to be running</span>
+<span class="e2e-line">kubectl -n k8sremocal rollout status daemonset/k8sremocal-agent</span>
 
-<span class="c"># 4. Serve a recognizable response from your local machine</span>
+<span class="c"># 4. In another terminal, intercept the nginx service locally</span>
+<span class="e2e-line">sudo ./k8sremocal run --interception default/my-service:80:8080</span>
+
+<span class="c"># 5. Serve a recognizable response from your local machine</span>
 <span class="e2e-line">mkdir -p /tmp/local-server</span>
 <span class="e2e-line">echo "hello from local server" &gt; /tmp/local-server/index.html</span>
 <span class="e2e-line">python3 -m http.server 8080 --directory /tmp/local-server</span>
 
-<span class="c"># 5. Send a request to the nginx service from inside the cluster</span>
-<span class="e2e-line">kubectl run curl --rm -it --image=curlimages/curl --restart=Never -- \
-  curl -s http://my-service.default</span>
+<span class="c"># 6. Send a request to the nginx service from inside the cluster</span>
+<span class="e2e-line">kubectl run curl --rm -it --image=curlimages/curl --restart=Never -- curl -s http://my-service.default</span>
 
-<span class="c"># 6. Response comes from the local server, not nginx</span>
+<span class="c"># 7. Response comes from the local server, not nginx</span>
 <span class="e2e-out"><span class="t-ok">✓</span> hello from local server</span></code></pre>
         </div>
       </div>
@@ -213,11 +209,9 @@
       <div class="container cta-inner">
         <div>
           <h2>Ready to bring the cluster to your laptop?</h2>
-          <p>Clone the repository and intercept your first service in minutes.</p>
+          <p>Build k8sremocal from source and intercept your first service in minutes.</p>
         </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="https://github.com/pigfall/k8sremocal" target="_blank" rel="noopener">Star on GitHub</a>
-        </div>
+
       </div>
     </section>
   </main>
@@ -234,11 +228,7 @@
         </span>
         <span class="brand-name">k8s<span>remocal</span></span>
       </div>
-      <p class="footer-note">Open source Go project · Built for local Kubernetes development.</p>
-      <div class="footer-links">
-        <a href="https://github.com/pigfall/k8sremocal" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/pigfall/k8sremocal#readme" target="_blank" rel="noopener">README</a>
-      </div>
+      <p class="footer-note">Built for local Kubernetes development.</p>
     </div>
   </footer>
 

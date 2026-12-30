@@ -279,19 +279,6 @@ h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.15; letter-spacing:
 /* Feature cards */
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .platform-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 760px; margin: 0 auto; }
-.wip-badge {
-  display: inline-block;
-  vertical-align: 2px;
-  margin-left: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--brand);
-  background: rgba(91, 157, 255, 0.1);
-  border: 1px solid rgba(91, 157, 255, 0.22);
-}
 .card {
   background: linear-gradient(180deg, var(--surface), rgba(14, 21, 37, 0.55));
   border: 1px solid var(--border);

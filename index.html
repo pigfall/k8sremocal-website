@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>k8sremocal — Run your local environment like a Kubernetes pod</title>
-  <meta name="description" content="k8sremocal connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, so you can develop locally against real cluster traffic." />
+  <title>k8sremocal — A Telepresence alternative for Kubernetes local development</title>
+  <meta name="description" content="k8sremocal is a Telepresence alternative that connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, so you can develop locally against real cluster traffic." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://k8sremocal.tangbe.me/" />
   <meta name="theme-color" content="#0b1020" />
   <meta property="og:title" content="k8sremocal" />
-  <meta property="og:description" content="Run your local environment like a Kubernetes pod. Intercept cluster traffic for selected deployments and route it to your machine." />
+  <meta property="og:description" content="A Telepresence alternative that needs no TUN device. Run your local environment like a Kubernetes pod and route cluster traffic to your machine." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://k8sremocal.tangbe.me/" />
   <meta property="og:site_name" content="k8sremocal" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="k8sremocal" />
-  <meta name="twitter:description" content="Run your local environment like a Kubernetes pod. Intercept cluster traffic for selected deployments and route it to your machine." />
+  <meta name="twitter:description" content="A Telepresence alternative that needs no TUN device. Run your local environment like a Kubernetes pod and route cluster traffic to your machine." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
   {
@@ -24,7 +24,7 @@
     "@type": "SoftwareApplication",
     "name": "k8sremocal",
     "url": "https://k8sremocal.tangbe.me/",
-    "description": "k8sremocal connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, so you can develop locally against real cluster traffic.",
+    "description": "k8sremocal is a Telepresence alternative that connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, so you can develop locally against real cluster traffic.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS, Linux",
     "offers": {
@@ -76,13 +76,14 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            Local development for Kubernetes
+            A Telepresence alternative for Kubernetes
           </div>
           <h1>Run your <span class="grad">local environment</span> like a Kubernetes pod.</h1>
           <p class="lead">
-            k8sremocal connects your machine to a Kubernetes cluster and intercepts traffic
-            destined for selected deployments — routing it straight to the processes running on
-            your laptop. No rebuilding images. No redeploying workloads.
+            k8sremocal is a Telepresence alternative that connects your machine to a Kubernetes cluster
+            and intercepts traffic destined for selected deployments — routing it straight to the
+            processes running on your laptop. No rebuilding images. No redeploying workloads.
+            No TUN device required.
           </p>
 
           <div class="hero-actions">
@@ -154,6 +155,14 @@
             </div>
             <h3>No TUN device required</h3>
             <p>No need to create a TUN device on your local machine. k8sremocal works without setting up a virtual network interface locally.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>
+            </div>
+            <h3>Telepresence alternative</h3>
+            <p>Looking for a Telepresence alternative? k8sremocal intercepts cluster traffic into your local processes with a simpler setup — no TUN device, no virtual network interface.</p>
           </article>
 
         </div>

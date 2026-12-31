@@ -6,6 +6,8 @@ k8sremocal connects your local environment to a Kubernetes cluster and intercept
 
 This repository contains the static website for k8sremocal: https://k8sremocal.tangbe.me/
 
+> **Note:** The k8sremocal core project is not open sourced. If you prefer an open source alternative, choose [Telepresence](https://www.telepresence.io/).
+
 ## Quick start
 
 Requirements:

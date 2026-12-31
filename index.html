@@ -56,6 +56,7 @@
       <nav class="nav" id="nav" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#e2e-example">E2E example</a>
+        <a href="#limitations">Limitations</a>
         <a href="#download">Download</a>
       </nav>
 
@@ -241,8 +242,34 @@
       </div>
     </section>
 
+    <!-- Limitations -->
+    <section class="section section-alt" id="limitations">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Limitations</span>
+          <h2>Service mesh may prevent interception.</h2>
+          <p>k8sremocal redirects traffic at the pod level. If a service mesh is running in your pods, interception may not work as expected.</p>
+        </div>
+
+        <div class="limitation-card" role="note">
+          <div class="limitation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19L12 3.5Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <h3>Service mesh sidecar proxies (e.g. Istio, Linkerd)</h3>
+            <p>
+              Service meshes such as <strong>Istio</strong> and <strong>Linkerd</strong> inject sidecar proxies into pods and take over
+              inbound and outbound traffic. Because traffic is routed through the mesh proxy instead of directly to the pod,
+              k8sremocal&rsquo;s interception may not work in pods running a service mesh.
+            </p>
+            <p>Interception is intended for workloads without a service mesh sidecar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Download -->
-    <section class="section section-alt" id="download">
+    <section class="section" id="download">
       <div class="container">
         <div class="section-head">
           <span class="kicker">Download</span>

@@ -4,6 +4,8 @@
 
 k8sremocal connects your local environment to a Kubernetes cluster and intercepts traffic destined for selected deployments, routing it straight to the processes running on your machine. You can develop and debug locally against real cluster traffic without rebuilding images or redeploying workloads.
 
+![k8sremocal demo: intercepting cluster traffic to a local process](.github/assets/readme-demo.gif)
+
 This repository contains the static website for k8sremocal: https://k8sremocal.tangbe.me/
 
 > **Note:** The k8sremocal core project is not open sourced. If you prefer an open source alternative, choose [Telepresence](https://www.telepresence.io/).
